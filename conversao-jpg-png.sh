@@ -3,7 +3,7 @@
 
 converte_imagem(){
 
-cd ~/Downloads/imagens-livros
+cd ~/Downloads/idmagens-livros
 
 if [ ! -d png ]
 then
@@ -22,7 +22,13 @@ done
 
 }
 
-converte_imagem
+converte_imagem 2>log/erro_conversao.txt
 
 
-echo $img_sem_ext
+
+if [ $? -eq 0 ]
+then
+    echo "conversão realizada com sucesso"
+else
+    echo "houve uma falha no processo"
+fi
